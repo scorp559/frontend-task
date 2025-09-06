@@ -21,12 +21,32 @@ function App() {
   const handlePropertyChange = (changes: Record<string, any>) => {
     if (!selectedElement) return;
     
-    // Update the DOM element
+    // Handle text content separately
+    if ('_textContent' in changes) {
+      const textContent = changes._textContent;
+      delete changes._textContent;
+      
+      // Update the code to reflect text changes
+      const elementTagName = selectedElement.tagName.toLowerCase();
+      const oldText = selectedElement.textContent?.trim();
+      
+      // Create a regex pattern that matches the element in the code
+      const pattern = new RegExp(`(<${elementTagName}[^>]*?>)[\\s\\S]*?(</\\s*${elementTagName}>)`, 'g');
+      
+      const updatedCode = code.replace(pattern, (match, openTag, closeTag) => {
+        return `${openTag}${textContent}${closeTag}`;
+      });
+      
+      setCode(updatedCode);
+      return;
+    }
+    
+    // Update the DOM element styles
     Object.entries(changes).forEach(([prop, value]) => {
       (selectedElement as HTMLElement).style[prop as any] = value;
     });
 
-    // Update the code to reflect the changes
+    // Update the code to reflect the style changes
     const elementTagName = selectedElement.tagName.toLowerCase();
     const elementText = selectedElement.textContent?.trim();
     

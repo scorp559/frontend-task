@@ -47,6 +47,18 @@ npm start
 
 The application will open in your default browser at `http://localhost:3000`.
 
+## Requirements
+
+1. **Supported Properties**:
+   - **Layout Properties**:
+     - Width (accepts px, %, em, rem, vh, vw)
+     - Padding (accepts px, %, em, rem)
+   - **Style Properties**:
+     - Text Color
+     - Background Color
+
+Note: The editor focuses on these core properties to provide a streamlined editing experience. Additional properties can be added directly in the code editor.
+
 ## Usage
 
 1. **Writing Code**:

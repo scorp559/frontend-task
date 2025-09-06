@@ -43,9 +43,37 @@ const PropertiesPanel = ({ element, onPropertyChange }: PropertiesPanelProps) =>
     return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
   };
 
+  // Get current font weight
+  const isBold = getCurrentValue('fontWeight') === 'bold' || parseInt(getCurrentValue('fontWeight')) >= 700;
+
   return (
     <div>
       <h3>Selected: {element.tagName.toLowerCase()}</h3>
+      <div className="property-group">
+        <h4>Content</h4>
+        <label>
+          Text:
+          <input
+            type="text"
+            value={element.textContent || ''}
+            onChange={(e) => {
+              element.textContent = e.target.value;
+              // Trigger a change event to update the code
+              onPropertyChange({ _textContent: e.target.value });
+            }}
+          />
+        </label>
+        <label>
+          Bold:
+          <input
+            type="checkbox"
+            checked={isBold}
+            onChange={(e) => {
+              onPropertyChange({ fontWeight: e.target.checked ? 'bold' : 'normal' });
+            }}
+          />
+        </label>
+      </div>
       <div className="property-group">
         <h4>Layout</h4>
         <label>

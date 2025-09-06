@@ -41,3 +41,22 @@
   border: 1px solid #555;
   color: white;
 }
+
+.property-group input[type="text"] {
+  width: calc(100% - 1rem);
+  margin-top: 0.25rem;
+  margin-left: 0;
+}
+
+.property-group input[type="checkbox"] {
+  width: auto;
+  margin-left: 0.5rem;
+  cursor: pointer;
+}
+
+.property-group input[type="color"] {
+  padding: 0;
+  width: 50px;
+  height: 25px;
+  cursor: pointer;
+}
